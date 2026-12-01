@@ -2,8 +2,8 @@
 
 [![PyPi](https://img.shields.io/pypi/v/nopt.svg)](https://pypi.python.org/pypi/nopt/)
 [![PyPI - Status](https://img.shields.io/pypi/status/nopt)](https://pypi.python.org/pypi/nopt/)
-[![Python Versions](https://img.shields.io/pypi/pyversions/nopt.svg)](https://github.com/nhairs/nopt)
-[![License](https://img.shields.io/github/license/nhairs/nopt.svg)](https://github.com/nhairs/nopt)
+[![Python Versions](https://img.shields.io/pypi/pyversions/nopt.svg)](https://pypi.python.org/pypi/nopt/)
+[![License](https://img.shields.io/github/license/nhairs/nopt.svg)](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool)
 ![Build Status](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/actions/workflows/test.yml/badge.svg)
 
 NOP³T (`nopt`) checks Python release eligibility, builds a verified release bundle and optionally publishes a GitHub release. GitHub Actions handles CI, approvals and artifact storage; the PyPA publishing action uploads distributions to PyPI or TestPyPI.

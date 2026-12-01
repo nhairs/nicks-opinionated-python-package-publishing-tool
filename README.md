@@ -1,24 +1,16 @@
-# Nicks Opinionated (Python Package) Publishing Tool
+# Nicks Opinionated Python Package Publishing Tool
 
-`nopt` checks Python release eligibility, builds a verified release bundle and optionally publishes a GitHub release. GitHub Actions handles CI, approvals and artifact storage; the PyPA publishing action uploads distributions to PyPI or TestPyPI.
+[![PyPi](https://img.shields.io/pypi/v/nopt.svg)](https://pypi.python.org/pypi/nopt/)
+[![PyPI - Status](https://img.shields.io/pypi/status/nopt)](https://pypi.python.org/pypi/nopt/)
+[![Python Versions](https://img.shields.io/pypi/pyversions/nopt.svg)](https://github.com/nhairs/nopt)
+[![License](https://img.shields.io/github/license/nhairs/nopt.svg)](https://github.com/nhairs/nopt)
+![Build Status](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/actions/workflows/test.yml/badge.svg)
 
-This initial implementation requires Python 3.11+ and a Python project in a Git checkout. Any PEP 517 build backend supported by python-build can be used. It supports one wheel plus one source distribution. There is no PyPI upload command.
+NOP³T (`nopt`) checks Python release eligibility, builds a verified release bundle and optionally publishes a GitHub release. GitHub Actions handles CI, approvals and artifact storage; the PyPA publishing action uploads distributions to PyPI or TestPyPI.
 
-## Install
+## Setup
 
-Run the published package with uv (Python 3.11 or later):
-
-```sh
-uvx --from 'nopt==0.2.0' nopt --help
-```
-
-The workflow template uses the same pinned PyPI version in every job. When upgrading nopt, update all four command pins together and review the pinned action references before enabling production publishing.
-
-For repeated local use, install it with `uv tool install 'nopt==0.2.0'`, then run `nopt` directly.
-
-## Configure a project
-
-Declare a static project name and version. This example shows the settings and their defaults. `testpypi-username` has no default and is required when the target is TestPyPI:
+Declare a static project name and version. This example shows the settings and their defaults.
 
 ```toml
 [project]
@@ -56,7 +48,7 @@ Dirty status comes directly from `git status --porcelain=v1 -z --untracked-files
 Use a base-version section, shared by dev/pre/final releases:
 
 ```markdown
-## [1.2.3] - UNRELEASED
+## [1.2.3](https://github.com/nhairs/example/tree/v1.2.3) - UNRELEASED
 
 ### Added
 
@@ -154,7 +146,50 @@ and requires that GitHub have no release or draft for the tag.
 
 Backend-specific source selection is delegated to the backend through python-build. Nopt does not calculate a source-file fingerprint or promise that backend builds leave the checkout untouched. Build hooks run project code; only run nopt on trusted projects. No production package migrations are included.
 
-## Develop
+## Bugs, Feature Requests etc
+Please [submit an issue on github](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/issues).
+
+In the case of bug reports, please help us help you by following best practices [^1^](https://marker.io/blog/write-bug-report/) [^2^](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html).
+
+In the case of feature requests, please provide background to the problem you are trying to solve so to help find a solution that makes the most sense for the library as well as your usecase.
+
+## Contributing
+
+Contributions are welcome.
+
+### Generative AI Policy
+
+The continued quality, stability, and stewardship of the package is a responsibility that the maintainers take seriously.
+
+Low effort submissions actively work against the maintainers. Every issue and pull request is considered and reviewed by the maintainers, taking a non-trivial amount of time and effort.
+
+The use of AI tools is allowed with the following conditions:
+
+**Human Supervision and Responsibility**: AI tools must be under supervision of a real human who takes legal and technical responsibility for all contributions made.
+
+This means no fully autonomous systems.
+
+**Quality**: Ensure that your submission is actually valuable to the project and meets quality expectations. If you cannot explain and defend the changes you submit, do not submit them.
+
+**Human Communication**: Interactions with the maintainers must be by humans. [Don't be a meat-proxy](https://gruhn.me/blog/2026-08-03/).
+
+AI tools are cheap, if the maintainers want to talk to an AI tool they will use their own.
+
+The only exceptions to this is when a human is interacting with their own AI tools on their own pull requests, or the AI tools of the maintainers. Abuse of this exception will lead to banning.
+
+**AI Disclosure**: The use of AI tools **must** be declared.
+
+For issues and pull requests you should append a disclosure similar to the following template:
+
+```md
+## AI Disclosure
+
+This <issue,pull-request> was created using: <list of tools and models e.g. 'Hermes, OpenAI models, Calude models, and Deepseek models.>.
+```
+
+**Violations**: Low quality submissions may be closed without discussion. Repeat offenders will be blocked from the project.
+
+### Local Development
 
 ```sh
 uv sync --group dev
@@ -162,16 +197,9 @@ uvx tox -e lint
 uvx tox
 ```
 
-CI runs tox with tox-uv on Linux, macOS and Windows for CPython 3.11–3.15 and PyPy 3.11–3.12. Integration tests use real local Git repositories and isolated wheel/sdist builds. Build tests exercise both setuptools and Hatchling, with and without TestPyPI name rewriting. No tests perform package publication, create GitHub releases or change remote settings.
+## Licence
+This project is licenced under the MIT Licence - see [`LICENCE`](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/blob/main/LICENCE).
 
+## Authors
+A project by Nicholas Hairs - [www.nicholashairs.com](https://www.nicholashairs.com).
 
-CLI failures propagate their exceptions and tracebacks; successful commands return
-JSON where applicable. `nopt --help` describes the commands and `nopt --version`
-reports the installed distribution version.
-
-
-A valid, nonempty `testpypi-username` is mandatory when `repository = "testpypi"`.
-For that target, omitted, empty, whitespace, boolean and other non-string values fail configuration
-validation before build or publication checks.
-For PyPI the username is ignored, so one project configuration can keep the
-TestPyPI suffix ready without renaming production distributions.

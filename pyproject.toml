@@ -30,7 +30,7 @@ classifiers = [
 nopt = "nopt.cli:main"
 
 [project.urls]
-GitHub = "https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool"
+GitHub = "https://github.com/nhairs/nopt"
 
 [dependency-groups]
 dev = ["pytest>=8", "black", "pylint", "pyrefly", "validate-pyproject[all]", "tox>=4", "tox-uv"]

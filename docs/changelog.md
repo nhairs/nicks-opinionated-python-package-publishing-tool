@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.0](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/compare/v0.1.0...v0.2.0) - 2026-11-25
+## [0.2.0](https://github.com/nhairs/nopt/compare/v0.1.0...v0.2.0) - 2026-11-25
 
 ### Added
 
@@ -18,7 +18,7 @@
 
 - Reject a missing or moved local release tag during package publication preflight. The check uses local Git data without fetching.
 
-## [0.1.0](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/releases/tag/v0.1.0) - 2026-11-24
+## [0.1.0](https://github.com/nhairs/nopt/releases/tag/v0.1.0) - 2026-11-24
 
 ### Added
 

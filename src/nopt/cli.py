@@ -29,8 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description="Nicks Opinionated (Python Package) Publishing Tool: "
         "check, build and publish releases.",
-        epilog="Copyright (c) 2026 Nicholas Hairs.\n"
-        "https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool",
+        epilog="Copyright (c) 2026 Nicholas Hairs.\nhttps://github.com/nhairs/nopt",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {version('nopt')}")
     commands = parser.add_subparsers(dest="command", required=True)

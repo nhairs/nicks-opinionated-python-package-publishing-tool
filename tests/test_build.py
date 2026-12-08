@@ -504,7 +504,7 @@ def test_cli_information_needs_no_project(tmp_path: Path, option: str) -> None:
     if option == "--help":
         assert "Nicks Opinionated" in result.stdout
         assert "Copyright (c) 2026 Nicholas Hairs" in result.stdout
-        assert "github.com/nhairs/nicks-opinionated-python-package-publishing-tool" in result.stdout
+        assert "github.com/nhairs/nopt" in result.stdout
     else:
         assert result.stdout.strip() == f"nopt {version('nopt')}"
     return

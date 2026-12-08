@@ -3,8 +3,8 @@
 [![PyPi](https://img.shields.io/pypi/v/nopt.svg)](https://pypi.python.org/pypi/nopt/)
 [![PyPI - Status](https://img.shields.io/pypi/status/nopt)](https://pypi.python.org/pypi/nopt/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/nopt.svg)](https://pypi.python.org/pypi/nopt/)
-[![License](https://img.shields.io/github/license/nhairs/nicks-opinionated-python-package-publishing-tool.svg)](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool)
-![Build Status](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/actions/workflows/test.yml/badge.svg)
+[![License](https://img.shields.io/github/license/nhairs/nopt.svg)](https://github.com/nhairs/nopt)
+![Build Status](https://github.com/nhairs/nopt/actions/workflows/test.yml/badge.svg)
 
 NOP³T (`nopt`) checks Python release eligibility, builds a verified release bundle and optionally publishes a GitHub release. GitHub Actions handles CI, approvals and artifact storage; the PyPA publishing action uploads distributions to PyPI or TestPyPI.
 
@@ -147,7 +147,7 @@ and requires that GitHub have no release or draft for the tag.
 Backend-specific source selection is delegated to the backend through python-build. Nopt does not calculate a source-file fingerprint or promise that backend builds leave the checkout untouched. Build hooks run project code; only run nopt on trusted projects. No production package migrations are included.
 
 ## Bugs, Feature Requests etc
-Please [submit an issue on github](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/issues).
+Please [submit an issue on github](https://github.com/nhairs/nopt/issues).
 
 In the case of bug reports, please help us help you by following best practices [^1^](https://marker.io/blog/write-bug-report/) [^2^](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html).
 
@@ -198,7 +198,7 @@ uvx tox
 ```
 
 ## Licence
-This project is licenced under the MIT Licence - see [`LICENCE`](https://github.com/nhairs/nicks-opinionated-python-package-publishing-tool/blob/main/LICENCE).
+This project is licenced under the MIT Licence - see [`LICENCE`](https://github.com/nhairs/nopt/blob/main/LICENCE).
 
 ## Authors
 A project by Nicholas Hairs - [www.nicholashairs.com](https://www.nicholashairs.com).
